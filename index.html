@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24 días de nosotros ❤️</title>
+<style>
+:root{--pink:#e9a6b8;--rose:#9b5269;--cream:#fff8f3;--ink:#563b46;--gold:#d9b879}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#fff 0,#fff5f6 42%,#f8e9ed 100%);color:var(--ink);font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;opacity:.65;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#fff 2px,transparent 2px);background-size:34px 34px,67px 67px;background-position:0 0,15px 18px}
+main{max-width:900px;margin:auto;padding:35px 18px 60px;text-align:center;position:relative}.eyebrow{letter-spacing:4px;text-transform:uppercase;font:12px Arial;color:var(--rose)}h1{font-size:clamp(34px,7vw,62px);font-weight:normal;margin:12px 0;color:#9d586d}h1 span{color:#d38da5} .intro{max-width:600px;margin:0 auto 28px;line-height:1.7;font-size:17px}.counter{margin:22px auto;color:var(--rose);font:14px Arial;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;max-width:720px;margin:30px auto}.day{min-height:116px;border:1px solid #e8c4ce;background:rgba(255,255,255,.78);border-radius:17px;box-shadow:0 5px 16px #a85d7020;cursor:pointer;color:var(--rose);transition:.2s;display:flex;flex-direction:column;justify-content:center;align-items:center;font-family:Georgia,serif}.day:hover:not(:disabled){transform:translateY(-4px);box-shadow:0 10px 22px #a85d7030}.day:disabled{cursor:default;opacity:.5;filter:grayscale(.35)}.num{font-size:35px}.hint{font:11px Arial;letter-spacing:1px;margin-top:8px}.day.open{background:#fff1f5;border-color:var(--gold)}
+.modal{display:none;position:fixed;inset:0;background:#38212b99;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.paper{background:var(--cream);border-radius:22px;padding:26px;max-width:560px;width:100%;max-height:85vh;overflow:auto;box-shadow:0 20px 60px #0003;text-align:left}.paper h2{text-align:center;font-size:29px;color:var(--rose);font-weight:normal}.paper .content{white-space:pre-wrap;line-height:1.8;font-size:17px}.paper img{max-width:100%;border-radius:12px;margin-top:15px}.paper audio{width:100%;margin-top:15px}.close{display:block;margin:22px auto 0;background:var(--rose);color:white;border:0;border-radius:999px;padding:12px 22px;font-size:15px;cursor:pointer}.footer{font-size:13px;color:#966a78;margin-top:25px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(3,1fr);gap:9px}.day{min-height:98px}.num{font-size:30px}.intro{font-size:16px}}
+</style></head>
+<body><div class="snow"></div><main>
+<div class="eyebrow">Un pequeño regalo para ti, Paski</div><h1>24 días <span>de nosotros</span> ❤️</h1>
+<p class="intro">Paski, preparé 24 pequeñas sorpresas para ti. Algunas guardan recuerdos, otras palabras, fotos o un pedacito de mí. Abre una cajita cada día hasta Navidad. ❤️</p>
+<div class="counter" id="counter">Diciembre está lleno de pequeñas sorpresas ♡</div>
+<div class="grid" id="grid"></div><p class="footer">Hecho con amor, especialmente para Paski. ❤️</p>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="paper"><h2 id="title"></h2><div class="content" id="content"></div><div id="media"></div><button class="close" onclick="closeModal()">Cerrar ♡</button></div></div>
+<script>
+// EDITA los regalos en esta lista. Las rutas de fotos/audio son relativas a esta página.
+const gifts=[
+{type:'message',title:'Para empezar, Paski ❤️',text:'Mi amor, este calendario es una pequeña forma de recordarte cuánto significas para mí. Cada día encontrarás algo que preparé pensando en nosotros.\n\nGracias por ser parte de mi vida.\n\nCon amor ❤️'},
+{type:'photo',title:'Un recuerdo bonito',text:'Esta foto me hace sonreír cada vez que la veo.',photo:'assets/foto-2.jpg'},
+{type:'message',title:'Una razón para quererte',text:'Me encanta la forma en que haces que los días comunes se sientan especiales. ♡'},
+{type:'audio',title:'Escucha esto ♡',text:'Te grabé un mensaje. Ponte los audífonos si quieres.',audio:'assets/audio-4.mp3'},
+{type:'message',title:'Una promesa pequeña',text:'Prometo seguir intentando hacerte sonreír, incluso en los días difíciles.'},
+{type:'photo',title:'Nosotros',text:'Otro pedacito de nuestra historia.',photo:'assets/foto-6.jpg'},
+{type:'message',title:'Lo que admiro de ti',text:'Admiro tu manera de ser, tus detalles y esas cosas que quizás tú ni siquiera notas.'},
+{type:'audio',title:'Un audio para hoy',text:'Un pedacito de mi voz para acompañarte.',audio:'assets/audio-8.mp3'},
+{type:'message',title:'Cuando te extraño',text:'Si pudiera, ahora mismo te daría un abrazo larguísimo. Este regalo tendrá que conformarse con palabras.'},
+{type:'photo',title:'Un día que guardo',text:'Este momento se quedó conmigo.',photo:'assets/foto-10.jpg'},
+{type:'message',title:'Tu sonrisa',text:'Tu sonrisa tiene una habilidad absurda para arreglarme un poquito el día.'},
+{type:'message',title:'Una carta cortita',text:'No necesito que todo sea perfecto. Me basta con que sigamos construyendo momentos, aprendiendo y cuidándonos.'},
+{type:'photo',title:'Un recuerdo más',text:'Un instante que quiero volver a vivir.',photo:'assets/foto-13.jpg'},
+{type:'audio',title:'Para que me escuches',text:'Grabé esto pensando en ti.',audio:'assets/audio-14.mp3'},
+{type:'message',title:'Un deseo',text:'Deseo que este mes te traiga paz, risas y motivos para sentirte querida.'},
+{type:'message',title:'Si tu día fue pesado',text:'Respira. No tienes que resolverlo todo hoy. Estoy orgulloso de ti por seguir adelante.'},
+{type:'photo',title:'Nuestra historia',text:'Y seguimos sumando recuerdos.',photo:'assets/foto-17.jpg'},
+{type:'message',title:'Algo que quiero hacer contigo',text:'Quiero que algún día podamos [escribe aquí un plan o sueño juntos].'},
+{type:'audio',title:'Un mensaje especial',text:'Un audio que quería dejarte.',audio:'assets/audio-19.mp3'},
+{type:'message',title:'Gracias',text:'Gracias por cada conversación, cada abrazo, cada risa y cada momento que compartimos.'},
+{type:'photo',title:'Mi foto favorita',text:'Quizás esta no sea perfecta, pero es nuestra.',photo:'assets/foto-21.jpg'},
+{type:'message',title:'Lo que quiero que recuerdes',text:'Eres una persona importante para mí. No tienes que ganarte el cariño siendo perfecta.'},
+{type:'message',title:'Ya casi es Navidad ♡',text:'Mañana guardé algo un poquito más grande. Espero que hayas disfrutado estos pequeños regalos.'},
+{type:'message',title:'Feliz Navidad, mi amor ♡',text:'[Aquí irá tu carta final para Paski. La escribiremos juntos con recuerdos y detalles que sean solamente de ustedes.]'}
+];
+function today(){let parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-');return parts.map(Number)}
+const [year,month,day]=today(); const isDec=month===12; const unlocked=isDec?Math.min(day,24):month>12?24:0;
+const grid=document.getElementById('grid');
+gifts.forEach((gift,i)=>{let n=i+1,b=document.createElement('button');b.className='day'+(n<=unlocked?' open':'');b.disabled=n>unlocked;b.innerHTML=`<span class="num">${n}</span><span class="hint">${n<=unlocked?'ABRIR ♡':'CERRADO'}</span>`;b.onclick=()=>showGift(n,gift);grid.appendChild(b)});
+if(month===12&&day<25)document.getElementById('counter').textContent=`Hoy puedes abrir el regalo ${Math.min(day,24)} de 24 ♡`;else if(month===12&&day>=25)document.getElementById('counter').textContent='Todos los regalos están desbloqueados ♡';else document.getElementById('counter').textContent='Las sorpresas comienzan el 1 de diciembre ♡';
+function showGift(n,g){document.getElementById('title').textContent=`Día ${n}: ${g.title}`;document.getElementById('content').textContent=g.text||'';let m=document.getElementById('media');m.innerHTML='';if(g.photo){let img=document.createElement('img');img.src=g.photo;img.alt='Recuerdo juntos';img.onerror=()=>{img.alt='Añade tu foto en '+g.photo;img.style.display='none'};m.appendChild(img)}if(g.audio){let a=document.createElement('audio');a.controls=true;a.src=g.audio;m.appendChild(a)}document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+</script></body></html>
