@@ -48,7 +48,7 @@ const gifts=[
 {type:'message',title:'Feliz Navidad, mi amor ♡',text:'[Aquí irá tu carta final para Paski. La escribiremos juntos con recuerdos y detalles que sean solamente de ustedes.]'}
 ];
 function today(){let parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-');return parts.map(Number)}
-const [year,month,day]=today(); const isDec=month===12; const unlocked=isDec?Math.min(day,24):month>12?24:0;
+const [year,month,day]=today(); const isDec=month===12; const unlocked=24;
 const grid=document.getElementById('grid');
 gifts.forEach((gift,i)=>{let n=i+1,b=document.createElement('button');b.className='day'+(n<=unlocked?' open':'');b.disabled=n>unlocked;b.innerHTML=`<span class="num">${n}</span><span class="hint">${n<=unlocked?'ABRIR ♡':'CERRADO'}</span>`;b.onclick=()=>showGift(n,gift);grid.appendChild(b)});
 if(month===12&&day<25)document.getElementById('counter').textContent=`Hoy puedes abrir el regalo ${Math.min(day,24)} de 24 ♡`;else if(month===12&&day>=25)document.getElementById('counter').textContent='Todos los regalos están desbloqueados ♡';else document.getElementById('counter').textContent='Las sorpresas comienzan el 1 de diciembre ♡';
