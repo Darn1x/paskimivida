@@ -45,13 +45,53 @@ const gifts=[
 {type:'photo',title:'Mi foto favorita',text:'Quizás esta no sea perfecta, pero es nuestra.',photo:'assets/foto-21.jpg'},
 {type:'message',title:'Lo que quiero que recuerdes',text:'Eres una persona muy importante para mí. Si te pasara algo te juro que me muero por eso siempre busco cuidarte. No busques ser perfecta porque para mí ya lo eres <3.'},
 {type:'message',title:'Ya casi es Navidad ♡',text:'Mañana guardé algo un poquito más grande. Espero que hayas disfrutado estos pequeños regalos. Te amoo'},
-{type:'message',title:'Feliz Navidad, mi amor ♡',text:'[Aquí irá tu carta final para Paski. La escribiremos juntos con recuerdos y detalles que sean solamente de ustedes.]'}
+{type:'message',title:'Feliz Navidad, mi amor ♡',text:'Te dejo un video muy especial para ti <3.',video:'https://youtube.com/shorts/HyjMizJvICo'},
 ];
 function today(){let parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-');return parts.map(Number)}
 const [year,month,day]=today(); const isDec=month===12; const unlocked=24;
 const grid=document.getElementById('grid');
 gifts.forEach((gift,i)=>{let n=i+1,b=document.createElement('button');b.className='day'+(n<=unlocked?' open':'');b.disabled=n>unlocked;b.innerHTML=`<span class="num">${n}</span><span class="hint">${n<=unlocked?'ABRIR ♡':'CERRADO'}</span>`;b.onclick=()=>showGift(n,gift);grid.appendChild(b)});
 if(month===12&&day<25)document.getElementById('counter').textContent=`Hoy puedes abrir el regalo ${Math.min(day,24)} de 24 ♡`;else if(month===12&&day>=25)document.getElementById('counter').textContent='Todos los regalos están desbloqueados ♡';else document.getElementById('counter').textContent='Las sorpresas comienzan el 1 de diciembre ♡';
-function showGift(n,g){document.getElementById('title').textContent=`Día ${n}: ${g.title}`;document.getElementById('content').textContent=g.text||'';let m=document.getElementById('media');m.innerHTML='';if(g.photo){let img=document.createElement('img');img.src=g.photo;img.alt='Recuerdo juntos';img.onerror=()=>{img.alt='Añade tu foto en '+g.photo;img.style.display='none'};m.appendChild(img)}if(g.audio){let a=document.createElement('audio');a.controls=true;a.src=g.audio;m.appendChild(a)}document.getElementById('modal').classList.add('show')}
+
+function showGift(n,g){
+  document.getElementById('title').textContent=`Día ${n}: ${g.title}`;
+  document.getElementById('content').textContent=g.text||'';
+
+  let m=document.getElementById('media');
+  m.innerHTML='';
+
+  if(g.photo){
+    let img=document.createElement('img');
+    img.src=g.photo;
+    img.alt='Recuerdo juntos';
+    img.onerror=()=>{
+      img.alt='Añade tu foto en '+g.photo;
+      img.style.display='none'
+    };
+    m.appendChild(img);
+  }
+
+  if(g.audio){
+    let a=document.createElement('audio');
+    a.controls=true;
+    a.src=g.audio;
+    m.appendChild(a);
+  }
+
+  if(g.video){
+    let v=document.createElement('iframe');
+    v.src=g.video;
+    v.width='100%';
+    v.height='400';
+    v.style.border='0';
+    v.style.borderRadius='12px';
+    v.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    v.allowFullscreen=true;
+    m.appendChild(v);
+  }
+
+  document.getElementById('modal').classList.add('show');
+}
+
 function closeModal(){document.getElementById('modal').classList.remove('show')}document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 </script></body></html>
